@@ -1,0 +1,21 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Dataset downloaded separately from Zenodo (doi: 10.5281/zenodo.24165577)
+data/*.csv
+
+# Generated experiment outputs and figures
+results/*.csv
+figures/*.png
+figures/*.jpg
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

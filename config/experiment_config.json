@@ -1,0 +1,58 @@
+{
+  "dataset": {
+    "doi": "10.5281/zenodo.24165577",
+    "filename": "XAUUSD_5m_Dataset.csv",
+    "instrument": "XAUUSD",
+    "timeframe": "M5"
+  },
+  "account": {
+    "initial_capital_usd": 10000.0,
+    "base_risk_pct": 1.0,
+    "contract_size_oz": 100.0,
+    "volume_step_lot": 0.01,
+    "max_lot_size": 50.0,
+    "default_sl_usd_per_oz": 1.50,
+    "reward_ratio": 1.50,
+    "hold_minutes": 25.0,
+    "stop_out_dd_pct": 80.0
+  },
+  "friction": {
+    "spread_pips": 2.5,
+    "entry_slippage_max_pips": 0.5,
+    "exit_slippage_max_pips": 0.3,
+    "seed": 42
+  },
+  "throttling": {
+    "low_dd_pct": 5.0,
+    "high_dd_pct": 10.0,
+    "low_risk_mult": 0.50,
+    "high_risk_mult": 0.25
+  },
+  "circuit_breaker": {
+    "max_consecutive_losses": 3,
+    "cooldown_minutes": 60,
+    "max_daily_loss_pct": 5.0,
+    "max_drawdown_halt_pct": 15.0
+  },
+  "floating_proxy": {
+    "win_mae_ratio": 0.30,
+    "loss_overshoot_ratio": 0.05,
+    "stress_cases": [
+      {"label": "Zero Proxy (0% / 0%)", "win_mae_ratio": 0.00, "loss_overshoot_ratio": 0.00},
+      {"label": "Baseline (30% / 5%)", "win_mae_ratio": 0.30, "loss_overshoot_ratio": 0.05},
+      {"label": "Moderate Stress (50% / 15%)", "win_mae_ratio": 0.50, "loss_overshoot_ratio": 0.15},
+      {"label": "Extreme Stress (70% / 25%)", "win_mae_ratio": 0.70, "loss_overshoot_ratio": 0.25}
+    ]
+  },
+  "sensitivity_ofat": {
+    "drawdown_thresholds": [[4.0, 8.0, 12.0], [6.0, 12.0, 18.0]],
+    "cooldown_minutes": [30, 120],
+    "consecutive_losses": [2, 5],
+    "hold_minutes": [15.0, 45.0]
+  },
+  "stability": {
+    "seed_start": 1,
+    "seed_end": 30,
+    "num_blocks": 8
+  }
+}
